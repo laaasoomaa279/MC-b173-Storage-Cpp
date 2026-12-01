@@ -70,13 +70,8 @@ MC-b173-Storage-Cpp/
 Requires **CMake 3.21+**, **Ninja** (or MinGW Makefiles), and **MinGW-w64** (`g++` C++20 / `gcc` C11).
 
 ```powershell
-# Configure and build in Release mode (-Wall -Wextra -Wpedantic -Werror)
 cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
-
-# Run all 4 automated CTest verification suites
 ctest --test-dir build --output-on-failure -V
-
-# Launch the interactive terminal dashboard
 .\build\test_inspect.exe
 ```
