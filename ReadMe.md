@@ -21,7 +21,27 @@ This Module is an isolated and closed module, it doesn't contain **game logic**,
 ### What is Excluded
 - ANYTHING RELATED TO REGISTRY/WORLDGEN/GAMEPLAY/.. AND DOESN'T HELP IN STORAGE-ONLY FEATURES
 
-## 2. Module Structure
+## 2. Verification & Screenshots
+
+| Compression, Checksums & Live NBT Tree (`test_inspect.exe`) | Beta 1.7.3 Chunk Slice `Y=0..80` (`test_inspect.exe`) |
+| :---: | :---: |
+| ![Compression and NBT Inspector](Screenshots/pic1.png) | ![Chunk Cross-Section Slice](Screenshots/pic2.png) |
+
+| 32x32 Region Sector Heatmap (`r.0.0.mcr`) | Atomic `level.dat` & `level.dat_old` Inspector |
+| :---: | :---: |
+| ![Region Sector Heatmap](Screenshots/pic3.png) | ![Atomic Level Inspector](Screenshots/pic4.png) |
+
+**Live Round-Trip Verification Inside Real Minecraft Beta 1.7.3 (`Glacier_b173`):**
+
+| Underwater Glowstone & Light Nibbles (`Y=59`) | Real Client World Selection (`level.dat`) |
+| :---: | :---: |
+| ![Submerged Glowstone Blocks](Screenshots/pic5.png) | ![Select World Menu](Screenshots/pic6.png) |
+
+| Synthesized Chunk Terrain & Water Lake In-Game | Player Inventory, Armor & Stats (`level.dat`) |
+| :---: | :---: |
+| ![Synthesized Chunk In-Game](Screenshots/pic7.png) | ![Player Inventory In-Game](Screenshots/pic8.png) |
+
+## 3. Module Structure
 
 The codebase contains **8 focused, single-responsibility files** (1 public C header and 7 internal C++20 implementation files):
 
@@ -44,3 +64,18 @@ MC-b173-Storage-Cpp/
 │   └── test_inspect.cpp
 ├── CMakeLists.txt
 └── README.md
+
+## 3. Build & Run
+
+Requires **CMake 3.21+**, **Ninja** (or MinGW Makefiles), and **MinGW-w64** (`g++` C++20 / `gcc` C11).
+
+```powershell
+# Configure and build in Release mode (-Wall -Wextra -Wpedantic -Werror)
+cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+
+# Run all 4 automated CTest verification suites
+ctest --test-dir build --output-on-failure -V
+
+# Launch the interactive terminal dashboard
+.\build\test_inspect.exe
